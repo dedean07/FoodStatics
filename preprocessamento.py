@@ -4,15 +4,16 @@ import pandas as pd
 def preparando_dados(caminho):
     df = pd.read_csv(caminho)
 
-    df = df.rename(columns={'Food Name': 'Nome do Alimento', 'Country/Region': 'País / Região', 'Description': 'Descrição', 'Calories': 'Calorias', 
-    'Serving Type': 'Estado da Comida', 'Main Ingredients': 'Ingredientes Principais', 'Category': 'Categoria', 'Preparation Time': 'Tempo de Preparação', 'Popularity Rank': 'Ranque de Popularidade'})
+    df = df.rename(columns={'Dish Name': 'Nome do Alimento', 'Country': 'País', 'Region/City': 'Região/Cidade', 'Ingredients': 'Ingredientes', 'Description': 'Descricao', 'Cooking Method': 'Metodo de Preparo', 'Typical Price (USD)': 'Preco Tipico em dolares (USD)', 'Vegetarian': 'É Vegetariano? S ou N'})
 
-    df['Tempo de Preparação'].astype(int)
-    df['Ranque de Popularidade'].astype(int)
+    df['Preco Tipico em dolares (USD)'].astype(int)
+
+    df = df.drop_duplicates()
 
     print('Salvo de acordo!')
+    
     return df
 
-df = preparando_dados('comidas/comidas_sem_processamento.csv')
+df = preparando_dados('comidas/Planilha - FoodStatics.csv')
 
 df.to_csv('comidas/FoodStatics.csv', index=False)
