@@ -9,7 +9,6 @@ def preparando_dados(caminho):
 
     df = df.drop(columns=['Descricao'])
 
-    # Separando e Traduzindo - Ingredientes:
     traducao_ingredientes = {
         'Octopus': 'Polvo', 'Flour Batter': 'Massa de Farinha', 'Bonito Flakes': 'Flocos de bonito', 'Green Onions': 'Cebolinha', 'Potato': 'Batata', 'Spices': 'Temperos', 'Bread Bun': 'Pão macio', 
         'Batter': 'Polme', 'Sugar': 'Açúcar', 'Oil': 'Óleo', 'Flatbread': 'Pão folha', 'Egg': '1 Ovo', 'Chicken': 'Frango', 'Onions': 'Cebolas', 'Rice Noodles': 'Macarrão de Arroz', 'Eggs': 'Mais do que 1 ovo',
@@ -25,27 +24,22 @@ def preparando_dados(caminho):
 
     df['Ingredientes'] = df['Ingredientes'].str.strip('"').replace(traducao, regex=True)
 
-    # Tradução - Método de Preparo:
     df['Metodo de Preparo'] = df['Metodo de Preparo'].replace(
         {'Fried': 'Frito', 'Grilled': 'Grelhado', 'Stir-Fried': 'Salteado', 'Assembled': 'Montado', 'Baked': 'Assado', 
          'Boiled/Grilled': 'Cozido/Grelhado', 'Pan-Fried': 'Dourar Fritura', 'Stewed': 'Ensopado', 'Boiled': 'Cozido'})
 
-    # Tradução - É Vegetariano? Sim ou Não:
     df['É Vegetariano? Sim ou Não'] = df['É Vegetariano? Sim ou Não'].replace({'Yes': 'Sim', 'No': 'Não'})
 
-    # Tradução - Região/Cidade:
     df['Região/Cidade'] = df['Região/Cidade'].replace(
         {'Tokyo': 'Tóquio', 'Delhi': 'Délhi', 'Izmir': 'Esmirna', 'New York': 'Nova Iorque', 
          'Mexico City': 'Cidade do México', 'Istanbul': 'Istambul', 'Philadelphia': 'Filadélfia', 
          'Beirut': 'Beirute'})
 
-    # Tradução - País:
     df['País'] = df['País'].replace(
         {'Japan': 'Japão', 'India': 'Índia', 'USA': 'Estados Unidos', 'Thailand': 'Tailândia',
         'Turkey': 'Turquia', 'Mexico': 'México', 'Lebanon': 'Líbano',
         'South Africa': 'África do Sul', 'Nigeria': 'Nigéria', 'Egypt': 'Egito'})
 
-    # Tradução - País:
     df['Nome do Alimento'] = df['Nome do Alimento'].replace({'Hot Dog': 'Cachorro-quente'})
     
     return df
