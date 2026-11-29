@@ -35,14 +35,14 @@ def preparando_dados(caminho):
 
     # Tradução - Região/Cidade:
     df['Região/Cidade'] = df['Região/Cidade'].replace(
-        {'Tokyo': 'Tóquio', 'Delhi': 'Délhi', 'Izmir': 'Esmirna', 'New York': 'New Iorque', 
+        {'Tokyo': 'Tóquio', 'Delhi': 'Délhi', 'Izmir': 'Esmirna', 'New York': 'Nova Iorque', 
          'Mexico City': 'Cidade do México', 'Istanbul': 'Istambul', 'Philadelphia': 'Filadélfia', 
          'Beirut': 'Beirute'})
 
     # Tradução - País:
     df['País'] = df['País'].replace(
         {'Japan': 'Japão', 'India': 'Índia', 'USA': 'Estados Unidos', 'Thailand': 'Tailândia',
-        'Turkey': 'Túrquia', 'Mexico': 'México', 'Lebanon': 'Líbano',
+        'Turkey': 'Turquia', 'Mexico': 'México', 'Lebanon': 'Líbano',
         'South Africa': 'África do Sul', 'Nigeria': 'Nigéria', 'Egypt': 'Egito'})
 
     # Tradução - País:
