@@ -4,12 +4,12 @@ import plotly.express as px
 
 df = pd.read_csv('comidas/FoodStatics.csv')
 
-df = df.dropna(subset=['Preco Tipico em dolares (USD)'])
-df['Preco Tipico em dolares (USD)'] = df['Preco Tipico em dolares (USD)'].astype(float)
+df = df.dropna(subset=['Preco Médio em dolares'])
+df['Preco Médio em dolares'] = df['Preco Médio em dolares'].astype(float)
 
 paises = sorted(df['País'].unique())
-preco_min = df['Preco Tipico em dolares (USD)'].min()
-preco_max = df['Preco Tipico em dolares (USD)'].max()
+preco_min = df['Preco Médio em dolares'].min()
+preco_max = df['Preco Médio em dolares'].max()
 
 app = Dash()
 
@@ -50,8 +50,8 @@ app.layout = html.Div([
     )
 def atualizar(paises_escolhidos, preco):
     dff = df[df['País'].isin(paises_escolhidos)]
-    dff = dff[dff['Preco Tipico em dolares (USD)'] >= preco[0]]
-    dff = dff[dff['Preco Tipico em dolares (USD)'] <= preco[1]]
+    dff = dff[dff['Preco Médio em dolares'] >= preco[0]]
+    dff = dff[dff['Preco Médio em dolares'] <= preco[1]]
 
     comidas = dff.groupby('País')['Nome do Alimento'].nunique().reset_index()
     comidas = comidas.sort_values('Nome do Alimento', ascending=False)
@@ -60,12 +60,12 @@ def atualizar(paises_escolhidos, preco):
                              text_auto=True,
                              labels={'Nome do Alimento': 'Comidas diferentes'})
 
-    precos = dff.groupby('País')['Preco Tipico em dolares (USD)'].mean().reset_index()
-    precos = precos.sort_values('Preco Tipico em dolares (USD)')
-    grafico_preco = px.bar(precos, x='País', y='Preco Tipico em dolares (USD)',
+    precos = dff.groupby('País')['Preco Médio em dolares'].mean().reset_index()
+    precos = precos.sort_values('Preco Médio em dolares')
+    grafico_preco = px.bar(precos, x='País', y='Preco Médio em dolares',
                            title='Preço médio por país (do mais barato para o mais caro)',
                            text_auto='.2f',
-                           labels={'Preco Tipico em dolares (USD)': 'Preço médio (US$)'})
+                           labels={'Preco Médio em dolares': 'Preço médio (US$)'})
 
     return grafico_comidas, grafico_preco
 
