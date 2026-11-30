@@ -37,16 +37,29 @@ app.layout = html.Div([
         dcc.Graph(
             id='grafico_preco'
             ),
-        ]
-    )
+        ]),
+
+    html.H1('Veja os ingredientes mais utilizados nos países (formato pizza), e países com mais quantidades de alimento'),
+
+    html.Div(
+        [
+        dcc.Graph(
+            id='grafico_ingredientes'
+            ),
+        dcc.Graph(
+            id='grafico_comidas_paises'
+            ),
+        ])
 ])
 
 
 @callback(
     Output('grafico_comidas', 'figure'),
     Output('grafico_preco', 'figure'),
+    Output('grafico_ingredientes', 'figure'),
+    Output('grafico_comidas_paises', 'figure'),
     Input('menu', 'value'), 
-    Input('preco', 'value') 
+    Input('preco', 'value'),
     )
 def atualizar(paises_escolhidos, preco):
     dff = df[df['País'].isin(paises_escolhidos)]
@@ -67,7 +80,21 @@ def atualizar(paises_escolhidos, preco):
                            text_auto='.2f',
                            labels={'Preco Tipico em dolares (USD)': 'Preço médio (US$)'})
 
-    return grafico_comidas, grafico_preco
+    lista_ing = dff['Ingredientes'].dropna().str.split(',').explode().str.strip()
+    ingredientes = lista_ing.value_counts().reset_index()
+    ingredientes.columns = ['Ingrediente', 'Quantidade']
+    ingredientes = ingredientes.head(10)
+    grafico_ingredientes = px.pie(ingredientes, names='Ingrediente', values='Quantidade',
+                                  title='Quais são os ingredientes mais utilizados?')
+
+    comidas_paises = df.groupby('País')['Nome do Alimento'].count().reset_index()
+    comidas_paises = comidas_paises.sort_values('Nome do Alimento', ascending=False)
+    grafico_comidas_paises = px.bar(comidas_paises, x='País', y='Nome do Alimento',
+                             title='Países com mais quantidades de alimento',
+                             text_auto=True,
+                             labels={'Nome do Alimento': 'Quantidade de alimentos'})
+
+    return grafico_comidas, grafico_preco, grafico_ingredientes, grafico_comidas_paises
 
 if __name__ == '__main__':
     app.run(debug=True)

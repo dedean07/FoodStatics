@@ -41,7 +41,7 @@ def preparando_dados(caminho):
         'South Africa': 'África do Sul', 'Nigeria': 'Nigéria', 'Egypt': 'Egito'})
 
     df['Nome do Alimento'] = df['Nome do Alimento'].replace({'Hot Dog': 'Cachorro-quente'})
-    
+
     return df
 
 df = preparando_dados('comidas/Planilha - FoodStatics.csv')
