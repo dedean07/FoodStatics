@@ -43,3 +43,8 @@ Logo em seguida, é criado o gráfico passando os valores, x='País' (que ficar�
 
 Foi feito o uso de Ia para o tratamento das tabelas, que serão usadas.
 Álem do tratamento de erros no decorer do projeto.
+
+*Mateus - Arquivo app.py:*
+
+Feito graficos sobre metodos de preparo mais comuns, Se é vegetariano sim e não, e hierarquia que agrupa por vegetarianismo, método de preparo de país, com tamanho peça quantidade e cor pelo preço médio em US$. 
+Foi usado IA para gerar o código. Mas escrito e testado a mão no projeto, modificando apenas o app.py. 
