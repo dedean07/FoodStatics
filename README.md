@@ -37,3 +37,9 @@ Para o primeiro gráfico, é criado uma variável que conta os ingredientes mais
 Logo em seguida, é criado o gráfico em formato de pizza, passando os valores de "Ingrediente" (através da separação dos ingredientes - que estavam juntos) e "Quantidade" (que conta através do '.count' quantos ingredientes tem por país).
 Para o segundo gráfico, é criado uma variável que conta as maiores quantidades de alimento por país.
 Logo em seguida, é criado o gráfico passando os valores, x='País' (que ficará na horizontal) e y='Nome do Alimento' (que ficará na vertical - sendo o principal valor deste gráfico);
+
+
+*Deivid - Uso de IA:*
+
+Foi feito o uso de Ia para o tratamento das tabelas, que serão usadas.
+Álem do tratamento de erros no decorer do projeto.
