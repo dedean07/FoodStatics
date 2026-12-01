@@ -114,7 +114,7 @@ app.layout = dbc.Container([
 
         html.Div([
 
-            html.H1('Comidas de rua pelo mundo')
+            html.H1('FoodStatics: Comidas de rua pelo mundo')
 
         ], className='intro'),
 
